@@ -64,6 +64,7 @@ function App() {
   const [poziom, setPoziom] = useState<number>(0);
   const [opis, setOpis] = useState("");
   const [publ, setPubl] = useState(false);
+  const [blad, setBlad] = useState("");
 
   const [postac, setPostac] = useState({
     imie: "",
@@ -74,9 +75,22 @@ function App() {
     publ: 0
   });
 
+ 
   function handleSubmit(event : React.FormEvent<HTMLFormElement>) {
-  event.preventDefault();
-  console.log("Formularz został wysłany!");
+    if(imie.length < 3 || imie.length > 20){
+      setBlad("za krotkie albo za dlugie imie");
+      alert(JSON.stringify(blad));
+    }else if(rasa != "nic" || klasa != "nic"){
+      setBlad("nie wybrano klasy lub rasy!");
+      alert(blad);
+    }else if(Number.isInteger(poziom) || poziom > 1 || poziom < 100 ){
+      setBlad("poziom nie jest liczba calkowita lub nie znajduje sie w zakresie 1-100");
+      alert(blad);
+    }else{
+      setPostac({ imie: imie, rasa : rasa, klasa: klasa, poziom: poziom, opis : opis, publ: publ ? 1 : 0 }); 
+      event.preventDefault();
+      console.log("Formularz został wysłany!");
+    };
 }
 
   // function handleChange(event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement > ){
@@ -96,7 +110,7 @@ function App() {
 <form onSubmit={handleSubmit}>
       <label htmlFor="imie">Imię postaci: </label>
       <input type="text" id="imie"  required 
-      minLength = {3} maxLength={20}
+      // minLength = {3} maxLength={20}
       value={imie}
         onChange=
        {(event) => setImie(event.target.value)} 
@@ -128,12 +142,16 @@ function App() {
       <br/>
 
       <label htmlFor="poziom">Poziom: </label>
-      <input type="number" id="poziom" min="0" max="100"  value={poziom} onChange={(event) => setPoziom(Number(event.target.value))} />
+      <input type="number" id="poziom" 
+      // min="0" max="100" 
+       value={poziom} onChange={(event) => setPoziom(Number(event.target.value))} />
       <br/>
       
 
       <label htmlFor="opis">Opis: </label>
-      <textarea id="descriptionField" rows={5} maxLength={200} value={opis} onChange={(event) => setOpis(event.target.value)}/>
+      <textarea id="descriptionField" rows={5} 
+      // maxLength={200} 
+      value={opis} onChange={(event) => setOpis(event.target.value)}/>
       <br/>
 
       <label htmlFor="publicznosc">Czy publiczny? </label>
@@ -153,7 +171,14 @@ function App() {
         <div>dzien dobry {imie} o rasie {rasa} i klasie {klasa} o poziomie {poziom} i opisie {opis} o publicznosci {
         publ  && 
           <div>prywatnej</div>
-        }</div>
+        }
+        {
+          
+        }
+        
+        
+        </div>
+
         
 
     </form>
